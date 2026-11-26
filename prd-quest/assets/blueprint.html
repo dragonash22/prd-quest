@@ -1,0 +1,87 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>PRD 퀘스트</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Kalam:wght@700&display=swap">
+<style>
+/* 모눈종이 위 손그림 설계도(UI/UX Pro Max: Sketch Hand-Drawn). 연필 선, 삐뚤한 모서리, 테이프, 포스트잇. 단일 테마 */
+:root{--paper:#fdfbf7;--grid:rgba(45,93,161,.13);--ink:#2d2d2d;--mute:#55524c;--blue:#2d5da1;--red:#c62828;--marker:#ff4d4d;--postit:#fff9c4;--tape:rgba(255,236,153,.75);--soft:#eceae4;
+--hand:Gaegu,"Nanum Pen Script","Apple SD Gothic Neo",sans-serif;--num:Kalam,Gaegu,sans-serif;--px:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;
+--w1:15px 25px 20px 10px;--w2:25px 10px 15px 20px;--w3:10px 20px 25px 15px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:19px/1.45 var(--hand);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding-block:22px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:auto;display:grid;gap:22px}h1,h2,p,ol{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:700 34px/1.15 var(--hand);text-wrap:balance;background:linear-gradient(transparent 62%,var(--postit) 62% 92%,transparent 92%);padding:0 4px}
+.lv{font:700 19px var(--hand);background:var(--postit);border:2px solid var(--ink);border-radius:var(--w2);padding:2px 14px;transform:rotate(1.5deg);box-shadow:3px 3px 0 var(--ink)}
+.card{position:relative;background:#fff;border:3px solid var(--ink);border-radius:var(--w1);box-shadow:4px 4px 0 var(--ink);padding:18px 20px;min-width:0}
+.card:nth-of-type(odd){transform:rotate(-.4deg)}.card:nth-of-type(even){transform:rotate(.3deg);border-radius:var(--w2)}
+.card:before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:20px;margin-left:-42px;background:var(--tape);border:1px solid rgba(0,0,0,.06);transform:rotate(-3deg)}
+h2{font:700 21px var(--hand);margin-bottom:10px}
+.prog{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center}
+.track{position:relative;height:28px;border:2.5px solid var(--ink);border-radius:var(--w3);background:#fff;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-55deg,var(--blue) 0 2px,transparent 2px 7px);border-right:2.5px solid var(--blue);transition:width .4s ease-out}
+.pct{font:700 44px/1 var(--num);color:var(--blue);font-variant-numeric:tabular-nums;min-width:96px;text-align:right;transform:rotate(-2deg)}
+.miles{position:relative;height:42px;grid-column:1}.miles span{position:absolute;top:0;transform:translateX(-50%);font-size:16px;color:var(--mute);white-space:nowrap;text-align:center;line-height:1.1}.miles span:before{content:"";display:block;width:2px;height:9px;margin:0 auto 2px;background:var(--mute)}.miles span.hit{color:var(--blue);font-weight:700}.miles span.hit:before{background:var(--blue)}
+.sub{grid-column:1/-1;font-size:19px;color:var(--mute)}.sub b{color:var(--ink)}.u{color:var(--red);font-weight:700}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.step{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:10px 4px;border-radius:var(--w3)}
+.step .dot{width:42px;height:42px;display:grid;place-items:center;font:700 20px var(--num);border:2.5px solid var(--ink);border-radius:52% 46% 55% 44%/48% 55% 45% 52%;background:#fff}
+.step b{font-size:19px}.step small{font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums}
+.step.done .dot{color:var(--blue);border-color:var(--blue);font-size:24px}.step.done b{text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+.step.now{background:var(--postit);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg)}.step.now .dot{border-color:var(--marker);border-width:3px}
+.stage{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;min-height:300px;align-content:start}
+.b{background:#fff;border:2.5px solid var(--ink);border-radius:var(--w2);padding:12px;display:grid;gap:4px;align-content:start;min-width:0;overflow:hidden}
+.b:nth-child(3n){border-radius:var(--w1)}.b:nth-child(3n+1){border-radius:var(--w3)}
+.b pre{margin:0;font:17px/1.12 var(--px);color:var(--blue);white-space:pre;overflow:hidden}.b .l{font:700 20px var(--hand);word-break:keep-all}.b .d{font-size:17px;color:var(--mute);word-break:keep-all}
+.b.q{border:2.5px dashed var(--marker);background:#fff7f6}.b.q pre,.b.q .l{color:var(--red)}
+.fog{grid-column:1/-1;font:18px/1.1 var(--px);color:#d4d0c6;white-space:pre;overflow:hidden;text-align:center;padding:16px 0}.tip{grid-column:1/-1;text-align:center;font-size:21px;color:var(--mute)}.tip b{color:var(--blue)}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gate{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gate li{font-size:17px;padding:8px 10px;border:2px dashed #9c978d;border-radius:var(--w3);color:var(--mute);word-break:keep-all}
+.gate li b{display:block;font:700 15px var(--num);color:var(--ink);letter-spacing:.02em}.gate li.on{border:2.5px solid var(--blue);color:var(--ink);background:#f3f7fc}.gate li.on b{color:var(--blue)}.gate li.on b:after{content:" ✓"}
+.log{list-style:none;padding:0;display:grid;gap:6px;word-break:keep-all}.log li{padding-left:22px;position:relative}.log li:before{content:"✎";position:absolute;left:0;color:var(--blue)}.empty{color:var(--mute)}
+@media(max-width:720px){.steps{grid-template-columns:repeat(3,1fr)}.side{grid-template-columns:1fr}.stage .b{grid-column:1/-1!important}.pct{font-size:34px;min-width:70px}.card{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<main id="app"></main>
+<script>
+const R=['문제','범위','화면','기능','데이터','완료기준'];
+const G={TOOLS:'무엇으로',STATE:'어디까지',PERMISSION:'어디까지 허용',TEST:'맞는지 확인',RETRY:'실패하면',HUMAN:'사람 승인'};
+const A={ // 모양 견본. 실제 데이터가 아니다.
+kpi:' ▄▄▄▄▄\n ▓▓ ▓▓\n ▀▀▀▀▀',line:'     ▗▖   ▗\n ▗▄▖▟ ▙▄▟▘\n▟▘ ▝▘',bar:'    █\n █  █ █\n █▄ █ █ █\n ▀▀▀▀▀▀▀▀',table:'▤▤▤▤▤▤▤▤▤▤\n▒▒▒ ▒▒ ▒▒▒\n▒▒▒ ▒▒ ▒▒▒\n▒▒▒ ▒▒ ▒▒▒',filter:'[▒▒▾] [▒▒▾] [▒▒▾]',head:'▀▀▀▀▀▀▀▀▀▀▀▀',text:'≡≡≡≡≡≡≡≡\n≡≡≡≡≡\n≡≡≡≡≡≡≡',flow:'□ → □ → ◇ → □',chat:'▛▀▀▀▜\n▙▄▄▄▟\n    ▛▀▀▀▜\n    ▙▄▄▄▟',input:'[▒▒▒▒▒▒▒▒▒] ▶',file:'▛▀▀▖\n▌≡≡▐\n▙▄▄▟',alert:' ▲ !',q:' ? ?\n? ? ?'};
+const T={
+dashboard:[['head',12,'제목·기간'],['filter',12,'필터'],['kpi',3,'핵심 숫자'],['kpi',3,'핵심 숫자'],['kpi',3,'핵심 숫자'],['kpi',3,'핵심 숫자'],['line',7,'추이'],['bar',5,'비교'],['table',12,'상세 표']],
+report:[['head',12,'제목·기간'],['kpi',4,'핵심 숫자'],['kpi',4,'핵심 숫자'],['kpi',4,'핵심 숫자'],['text',12,'요약'],['table',12,'지표 표'],['text',12,'집계 기준']],
+table:[['head',12,'제목·기준일'],['filter',12,'정렬·강조'],['table',12,'표'],['text',12,'기준 한 줄']],
+chatbot:[['head',12,'이름'],['chat',8,'대화'],['text',4,'참고 자료'],['input',12,'입력창']],
+automation:[['flow',12,'실행 흐름'],['alert',4,'실패 시'],['text',4,'실행 기록'],['file',4,'결과물']],
+file:[['input',4,'입력'],['flow',4,'변환'],['file',4,'출력'],['table',12,'미리보기']],
+app:[['head',12,'상단'],['text',3,'메뉴'],['table',9,'본문'],['input',12,'입력·동작']]};
+let S={name:'이름 없는 프로젝트',a:0,n:20,log:[],g:{},add:[]};
+function P(p){if(p.log){S.log.push(p.log);delete p.log}if(p.add){S.add.push(p.add);delete p.add}if(p.g){Object.assign(S.g,p.g);delete p.g}Object.assign(S,p)}
+function esc(x){return String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function draw(){const pct=Math.min(100,Math.round(S.a/Math.max(1,S.n)*100));
+const M=[[50,'윤곽'],[70,'이름표'],[90,'디테일'],[100,'완성']];
+const lv=pct>=100?'완성':pct>=90?'4단계 · 디테일':pct>=70?'3단계 · 이름표':pct>=50?'2단계 · 윤곽':pct>=25?'1단계 · 안개 걷는 중':'0단계 · 안개';
+const nx=M.find(m=>pct<m[0]);const left=nx?Math.max(1,Math.ceil(nx[0]/100*S.n-S.a)):0;
+const now=R.findIndex((_,i)=>{const s=S['s'+(i+1)]||[0,1];return s[0]<s[1]});
+const steps=R.map((r,i)=>{const s=S['s'+(i+1)]||[0,0];const done=s[1]>0&&s[0]>=s[1];const cls=done?'done':i==now?'now':'';return `<li class="step ${cls}"${i==now?' aria-current="step"':''}><span class="dot" aria-hidden="true">${done?'✓':i+1}</span><b>${r}</b><small>${s[0]}/${s[1]}${done?' 완료':''}</small></li>`}).join('');
+let st='';
+if(pct<50){const fog=Array.from({length:9},(_,i)=>(i%2?'▒░░░▒░░▒░░░▒░▒░░░▒░░▒░░░▒░░▒░▒░░▒░░░':'░▒░░▒░░░▒░░▒░░░▒░▒░░░▒░░▒░░░▒░░▒░▒░░░').repeat(2)).join('\n');st=`<div class="fog" aria-hidden="true">${fog}</div><p class="tip">질문 <b>${left}개</b> 더 답하면 화면 윤곽이 나타납니다</p>`}
+else{const base=(S.blocks||T[S.type]||T.dashboard).map(b=>Array.isArray(b)?{t:b[0],w:b[1],l:b[2]}:b).concat(S.add);
+st=base.map(b=>{const showL=pct>=70||b.q,showD=pct>=90;return `<div class="b ${b.q?'q':''}" style="grid-column:span ${b.w||12}"><pre aria-hidden="true">${A[b.q?'q':b.t]||A.text}</pre>${showL?`<div class="l">${b.q?'미정 · ':''}${esc(b.l)}</div>`:''}${showD&&b.d?`<div class="d">${esc(b.d)}</div>`:''}</div>`}).join('')}
+const gate=Object.keys(G).map(k=>`<li class="${S.g[k]?'on':''}"><b>${k}</b>${esc(S.g[k]||G[k])}</li>`).join('');
+const logs=S.log.slice(-4).map(x=>`<li>${esc(x)}</li>`).join('');
+const miles=M.slice(0,3).map(m=>`<span class="${pct>=m[0]?'hit':''}" style="left:${m[0]}%">${m[0]}%<br>${m[1]}</span>`).join('');
+document.getElementById('app').innerHTML=`<header class="top"><h1>${esc(S.name)}</h1><span class="lv" role="status" aria-atomic="true">${lv}</span></header>
+<section class="card" aria-labelledby="h-p"><h2 id="h-p">설계 진행률</h2><div class="prog"><div class="track" role="progressbar" aria-labelledby="h-p" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-valuetext="질문 ${S.n}개 중 ${S.a}개 답함"><div class="fill" style="width:${pct}%"></div></div><div class="pct">${pct}%</div><div class="miles" aria-hidden="true">${miles}</div>
+<p class="sub">질문 <b>${S.a}/${S.n}</b>${nx&&pct>=50?` · 다음 단계까지 <b>${left}개</b>`:''}${S.u?` · <span class="u">미정 ${S.u}건</span>`:''}</p></div></section>
+<section class="card" aria-label="설계 영역"><ol class="steps">${steps}</ol></section>
+<section class="card" aria-labelledby="h-s"><h2 id="h-s">만들어질 모습 · 모양 견본이며 실제 데이터가 아닙니다</h2><div class="stage">${st}</div></section>
+<div class="side"><section class="card" aria-labelledby="h-g"><h2 id="h-g">하네스 체크</h2><ul class="gate">${gate}</ul></section><section class="card" aria-labelledby="h-l"><h2 id="h-l">최근 결정</h2>${logs?`<ul class="log">${logs}</ul>`:'<p class="empty">아직 정한 내용이 없습니다</p>'}</section></div>`}
+</script>
+<script>
+/* 진행 상태. 새 줄은 NEXT 표시 바로 위에 추가한다. */
+/*NEXT*/
+draw();
+</script>
