@@ -11,7 +11,7 @@
 | 방법 | 이런 분께 | 받는 법 |
 |---|---|---|
 | 수강생용 게시물 폴더 | GitHub이 처음인 분 | 강사가 공유한 폴더 링크에서 `prd-quest.skill`을 내려받습니다 |
-| GitHub | GitHub을 써 본 분 | github.com 검색창에 **`prd-quest`** 를 검색해 `dragonash22/prd-quest`를 엽니다. 주소: https://github.com/dragonash22/prd-quest |
+| GitHub | GitHub을 써 본 분 | github.com 검색창에 **`prd-quest dragonash22`** 를 검색해 `dragonash22/prd-quest`를 엽니다. 주소: https://github.com/dragonash22/prd-quest |
 
 GitHub에서 `.skill` 파일만 받으려면 목록에서 `prd-quest.skill`을 누른 뒤 오른쪽 위 **다운로드 버튼(Download raw file)** 을 누릅니다.
 
@@ -53,3 +53,9 @@ cp -R prd-quest/prd-quest ~/.claude/skills/
 - 사내 실명, 고객 개인정보, 계정·토큰은 답에 넣지 마세요.
 - `HARNESS.md`는 Agent에게 주는 지시문입니다. 실제로 멈추게 하려면 검사·승인 장치를 따로 만들어야 합니다.
 - 설계 보드의 손글씨 글꼴은 인터넷에서 불러옵니다. 막힌 환경에서는 일반 글꼴로 보입니다.
+
+## 라이선스
+
+MIT License · Copyright (c) 2026 Kim Yongjae
+
+자유롭게 쓰고 고치고 다시 배포할 수 있습니다. 다시 배포할 때는 저작권 표시와 [LICENSE](LICENSE) 내용을 함께 남겨 주세요.
